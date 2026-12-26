@@ -1,0 +1,35 @@
+version = "0.2.1"
+title = "midiomatic"
+description = "Filters and maps MIDI events"
+authors = ["Christopher Arndt"]
+license = "MIT"
+homepage = "https://github.com/SpotlightKid/midiomatic"
+
+[bundle.midi-cc-map-x4]
+title = "MIDI CC Map X4"
+description = "Maps one controller to up to four others"
+
+[bundle.midi-cc-recorder]
+title = "MIDI CC Recorder"
+description = "Stores controller values and sends them again when triggered"
+
+[bundle.midi-cc-to-pressure]
+title = "MIDI CC to Pressure"
+description = "Turns a controller into channel pressure"
+
+[bundle.midi-pb-to-cc]
+title = "MIDI PB to CC"
+description = "Turns pitch bend into controllers"
+
+[bundle.midi-pressure-to-cc]
+title = "MIDI Pressure to CC"
+description = "Turns channel pressure into a controller"
+
+[bundle.midi-sys-filter]
+title = "MIDI Sys Filter"
+description = "Filters MIDI system messages"
+
+[upstream]
+repository = "https://github.com/SpotlightKid/midiomatic"
+commit = "574b5492c30fbe2f46193db0b310e7e5f5631f15"
+changes = "Built for WebAssembly with a newer DPF. MIDI CC Recorder keeps its send interval, MIDI CC to Pressure no longer loses other controllers, and MIDI CC Map X4 sends no invalid values."

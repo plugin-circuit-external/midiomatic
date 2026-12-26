@@ -229,8 +229,8 @@ void PluginMIDIPBToCC::run(const float**, float**, uint32_t,
     bool pass;
     uint8_t chan;
     int16_t pb_value,
-            pb_min = (uint16_t) fParams[paramPBMin],
-            pb_max = (uint16_t) fParams[paramPBMax];
+            pb_min = (int16_t) fParams[paramPBMin],
+            pb_max = (int16_t) fParams[paramPBMax];
     struct MidiEvent cc_event;
 
     for (uint32_t i=0; i<eventCount; ++i) {

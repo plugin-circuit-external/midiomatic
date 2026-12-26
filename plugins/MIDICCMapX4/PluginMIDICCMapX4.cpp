@@ -126,13 +126,13 @@ void PluginMIDICCMapX4::initParameter(uint32_t index, Parameter& parameter) {
             parameter.ranges.max = 16;
             parameter.enumValues.restrictedMode = true;
             fillEnumValues(parameter.enumValues, paramEnumSrcChannels);
-            parameter.group = kPortGroupSource;
+            parameter.groupId = kPortGroupSource;
             break;
         case paramCCSource:
             parameter.name = "Source CC";
             parameter.symbol = "cc_source";
             parameter.ranges.def = 1;
-            parameter.group = kPortGroupSource;
+            parameter.groupId = kPortGroupSource;
             break;
         case paramKeepOriginal:
             parameter.name = "Keep Source CC Events";
@@ -140,7 +140,7 @@ void PluginMIDICCMapX4::initParameter(uint32_t index, Parameter& parameter) {
             parameter.symbol = "keep_original";
             parameter.hints |= kParameterIsBoolean;
             parameter.ranges.max = 1;
-            parameter.group = kPortGroupSource;
+            parameter.groupId = kPortGroupSource;
             break;
         case paramCC1Mode:
             parameter.name = "CC 1 Mode";
@@ -149,14 +149,14 @@ void PluginMIDICCMapX4::initParameter(uint32_t index, Parameter& parameter) {
             parameter.ranges.max = 2;
             parameter.enumValues.restrictedMode = true;
             fillEnumValues(parameter.enumValues, paramEnumModes);
-            parameter.group = kPortGroupCC1;
+            parameter.groupId = kPortGroupCC1;
             break;
         case paramCC1Dest:
             parameter.name = "CC 1 Destination";
             parameter.shortName = "CC1 Dest.";
             parameter.symbol = "cc1_dest";
             parameter.ranges.def = 14;
-            parameter.group = kPortGroupCC1;
+            parameter.groupId = kPortGroupCC1;
             break;
         case paramCC1Channel:
             parameter.name = "CC1 Channel";
@@ -164,7 +164,7 @@ void PluginMIDICCMapX4::initParameter(uint32_t index, Parameter& parameter) {
             parameter.ranges.max = 16;
             parameter.enumValues.restrictedMode = true;
             fillEnumValues(parameter.enumValues, paramEnumDstChannels);
-            parameter.group = kPortGroupCC1;
+            parameter.groupId = kPortGroupCC1;
             break;
         case paramCC1FilterDups:
             parameter.name = "CC 1 Filter repeated values";
@@ -173,33 +173,33 @@ void PluginMIDICCMapX4::initParameter(uint32_t index, Parameter& parameter) {
             parameter.ranges.def = 1;
             parameter.ranges.max = 1;
             parameter.hints |= kParameterIsBoolean;
-            parameter.group = kPortGroupCC1;
+            parameter.groupId = kPortGroupCC1;
             break;
         case paramCC1Start:
             parameter.name = "CC 1 Start";
             parameter.shortName = "CC1 Start";
             parameter.symbol = "cc1_start";
-            parameter.group = kPortGroupCC1;
+            parameter.groupId = kPortGroupCC1;
             break;
         case paramCC1End:
             parameter.name = "CC 1 End";
             parameter.shortName = "CC1 End";
             parameter.symbol = "cc1_end";
             parameter.ranges.def = 127;
-            parameter.group = kPortGroupCC1;
+            parameter.groupId = kPortGroupCC1;
             break;
         case paramCC1Min:
             parameter.name = "CC 1 Minimum value";
             parameter.shortName = "CC1 Min. value";
             parameter.symbol = "cc1_min";
-            parameter.group = kPortGroupCC1;
+            parameter.groupId = kPortGroupCC1;
             break;
         case paramCC1Max:
             parameter.name = "CC 1 Maximum value";
             parameter.shortName = "CC1 Max. value";
             parameter.symbol = "cc1_max";
             parameter.ranges.def = 127;
-            parameter.group = kPortGroupCC1;
+            parameter.groupId = kPortGroupCC1;
             break;
         case paramCC2Mode:
             parameter.name = "CC 2 Mode";
@@ -208,14 +208,14 @@ void PluginMIDICCMapX4::initParameter(uint32_t index, Parameter& parameter) {
             parameter.ranges.max = 2;
             parameter.enumValues.restrictedMode = true;
             fillEnumValues(parameter.enumValues, paramEnumModes);
-            parameter.group = kPortGroupCC2;
+            parameter.groupId = kPortGroupCC2;
             break;
         case paramCC2Dest:
             parameter.name = "CC 2 Destination";
             parameter.shortName = "CC2 Dest.";
             parameter.symbol = "cc2_dest";
             parameter.ranges.def = 15;
-            parameter.group = kPortGroupCC2;
+            parameter.groupId = kPortGroupCC2;
             break;
         case paramCC2Channel:
             parameter.name = "CC2 Channel";
@@ -223,7 +223,7 @@ void PluginMIDICCMapX4::initParameter(uint32_t index, Parameter& parameter) {
             parameter.ranges.max = 16;
             parameter.enumValues.restrictedMode = true;
             fillEnumValues(parameter.enumValues, paramEnumDstChannels);
-            parameter.group = kPortGroupCC2;
+            parameter.groupId = kPortGroupCC2;
             break;
         case paramCC2FilterDups:
             parameter.name = "CC 2 Filter repeated values";
@@ -233,33 +233,33 @@ void PluginMIDICCMapX4::initParameter(uint32_t index, Parameter& parameter) {
             parameter.ranges.max = 1;
             parameter.hints |= kParameterIsBoolean;
             parameter.ranges.max = 1;
-            parameter.group = kPortGroupCC2;
+            parameter.groupId = kPortGroupCC2;
             break;
         case paramCC2Start:
             parameter.name = "CC 2 Start";
             parameter.shortName = "CC2 Start";
             parameter.symbol = "cc2_start";
-            parameter.group = kPortGroupCC2;
+            parameter.groupId = kPortGroupCC2;
             break;
         case paramCC2End:
             parameter.name = "CC 2 End";
             parameter.shortName = "CC2 End";
             parameter.symbol = "cc2_end";
             parameter.ranges.def = 127;
-            parameter.group = kPortGroupCC2;
+            parameter.groupId = kPortGroupCC2;
             break;
         case paramCC2Min:
             parameter.name = "CC 2 Minimum value";
             parameter.shortName = "CC2 Min. value";
             parameter.symbol = "cc2_min";
-            parameter.group = kPortGroupCC2;
+            parameter.groupId = kPortGroupCC2;
             break;
         case paramCC2Max:
             parameter.name = "CC 2 Maximum value";
             parameter.shortName = "CC2 Max. value";
             parameter.symbol = "cc2_max";
             parameter.ranges.def = 127;
-            parameter.group = kPortGroupCC2;
+            parameter.groupId = kPortGroupCC2;
             break;
         case paramCC3Mode:
             parameter.name = "CC 3 Mode";
@@ -268,14 +268,14 @@ void PluginMIDICCMapX4::initParameter(uint32_t index, Parameter& parameter) {
             parameter.ranges.max = 2;
             parameter.enumValues.restrictedMode = true;
             fillEnumValues(parameter.enumValues, paramEnumModes);
-            parameter.group = kPortGroupCC3;
+            parameter.groupId = kPortGroupCC3;
             break;
         case paramCC3Dest:
             parameter.name = "CC 3 Destination";
             parameter.shortName = "CC3 Dest.";
             parameter.symbol = "cc3_dest";
             parameter.ranges.def = 16;
-            parameter.group = kPortGroupCC3;
+            parameter.groupId = kPortGroupCC3;
             break;
         case paramCC3Channel:
             parameter.name = "CC3 Channel";
@@ -283,7 +283,7 @@ void PluginMIDICCMapX4::initParameter(uint32_t index, Parameter& parameter) {
             parameter.ranges.max = 16;
             parameter.enumValues.restrictedMode = true;
             fillEnumValues(parameter.enumValues, paramEnumDstChannels);
-            parameter.group = kPortGroupCC3;
+            parameter.groupId = kPortGroupCC3;
             break;
         case paramCC3FilterDups:
             parameter.name = "CC 3 Filter repeated values";
@@ -292,33 +292,33 @@ void PluginMIDICCMapX4::initParameter(uint32_t index, Parameter& parameter) {
             parameter.ranges.def = 1;
             parameter.ranges.max = 1;
             parameter.hints |= kParameterIsBoolean;
-            parameter.group = kPortGroupCC3;
+            parameter.groupId = kPortGroupCC3;
             break;
         case paramCC3Start:
             parameter.name = "CC 3 Start";
             parameter.shortName = "CC3 Start";
             parameter.symbol = "cc3_start";
-            parameter.group = kPortGroupCC3;
+            parameter.groupId = kPortGroupCC3;
             break;
         case paramCC3End:
             parameter.name = "CC 3 End";
             parameter.shortName = "CC3 End";
             parameter.symbol = "cc3_end";
             parameter.ranges.def = 127;
-            parameter.group = kPortGroupCC3;
+            parameter.groupId = kPortGroupCC3;
             break;
         case paramCC3Min:
             parameter.name = "CC 3 Minimum value";
             parameter.shortName = "CC3 Min. value";
             parameter.symbol = "cc3_min";
-            parameter.group = kPortGroupCC3;
+            parameter.groupId = kPortGroupCC3;
             break;
         case paramCC3Max:
             parameter.name = "CC 3 Maximum value";
             parameter.shortName = "CC3 Max. value";
             parameter.symbol = "cc3_max";
             parameter.ranges.def = 127;
-            parameter.group = kPortGroupCC3;
+            parameter.groupId = kPortGroupCC3;
             break;
         case paramCC4Mode:
             parameter.name = "CC 4 Mode";
@@ -327,14 +327,14 @@ void PluginMIDICCMapX4::initParameter(uint32_t index, Parameter& parameter) {
             parameter.ranges.max = 2;
             parameter.enumValues.restrictedMode = true;
             fillEnumValues(parameter.enumValues, paramEnumModes);
-            parameter.group = kPortGroupCC4;
+            parameter.groupId = kPortGroupCC4;
             break;
         case paramCC4Dest:
             parameter.name = "CC 4 Destination";
             parameter.shortName = "CC4 Dest.";
             parameter.symbol = "cc4_dest";
             parameter.ranges.def = 17;
-            parameter.group = kPortGroupCC4;
+            parameter.groupId = kPortGroupCC4;
             break;
         case paramCC4Channel:
             parameter.name = "CC4 Channel";
@@ -342,7 +342,7 @@ void PluginMIDICCMapX4::initParameter(uint32_t index, Parameter& parameter) {
             parameter.ranges.max = 16;
             parameter.enumValues.restrictedMode = true;
             fillEnumValues(parameter.enumValues, paramEnumDstChannels);
-            parameter.group = kPortGroupCC4;
+            parameter.groupId = kPortGroupCC4;
             break;
         case paramCC4FilterDups:
             parameter.name = "CC 4 Filter repeated values";
@@ -351,33 +351,33 @@ void PluginMIDICCMapX4::initParameter(uint32_t index, Parameter& parameter) {
             parameter.ranges.def = 1;
             parameter.ranges.max = 1;
             parameter.hints |= kParameterIsBoolean;
-            parameter.group = kPortGroupCC4;
+            parameter.groupId = kPortGroupCC4;
             break;
         case paramCC4Start:
             parameter.name = "CC  Start";
             parameter.shortName = "CC4 Start";
             parameter.symbol = "cc4_start";
-            parameter.group = kPortGroupCC4;
+            parameter.groupId = kPortGroupCC4;
             break;
         case paramCC4End:
             parameter.name = "CC 4 End";
             parameter.shortName = "CC4 End";
             parameter.symbol = "cc4_end";
             parameter.ranges.def = 127;
-            parameter.group = kPortGroupCC4;
+            parameter.groupId = kPortGroupCC4;
             break;
         case paramCC4Min:
             parameter.name = "CC 4 Minimum value";
             parameter.shortName = "CC4 Min. value";
             parameter.symbol = "cc4_min";
-            parameter.group = kPortGroupCC4;
+            parameter.groupId = kPortGroupCC4;
             break;
         case paramCC4Max:
             parameter.name = "CC 4 Maximum value";
             parameter.shortName = "CC4 Max. value";
             parameter.symbol = "cc4_max";
             parameter.ranges.def = 127;
-            parameter.group = kPortGroupCC4;
+            parameter.groupId = kPortGroupCC4;
             break;
    }
 }
@@ -553,7 +553,9 @@ void PluginMIDICCMapX4::run(const float**, float**, uint32_t,
                 if (IN_RANGE(cc_val, cc_start, cc_end)) {
                     switch (cc_mode) {
                         case 1:
-                            new_val = (uint8_t) MAP(cc_val, cc_start, cc_end, cc_min, cc_max);
+                            // The ends can be equal, and outside of an inverted range the result can be no MIDI value
+                            new_val = cc_start == cc_end ? cc_min
+                                : (uint8_t) CLAMP(MAP(cc_val, cc_start, cc_end, cc_min, cc_max), 0, 127);
                             break;
                         case 2:
                             new_val = (uint8_t) MAP(cc_val, 0, 127, cc_min, cc_max);

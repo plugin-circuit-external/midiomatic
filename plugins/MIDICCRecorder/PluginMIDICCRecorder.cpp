@@ -36,7 +36,8 @@ START_NAMESPACE_DISTRHO
 // -----------------------------------------------------------------------
 
 PluginMIDICCRecorder::PluginMIDICCRecorder()
-    : Plugin(paramCount, presetCount, stateCount), playing(false)
+    : Plugin(paramCount, presetCount, stateCount), curChan(0), curCC(0), sendChannel(0),
+      playing(false), sendInProgress(false), next_frame(0)
 {
     clearState();
     loadProgram(0);
@@ -293,7 +294,7 @@ String PluginMIDICCRecorder::getState(const char* key) const {
             return sFalse;
         }
 
-        if (index < (int) stateCount) {
+        if (index >= 0 && index < (int) stateCount) {
             return String::asBase64((char *) stateCC[index], 128);
         }
     }
@@ -315,11 +316,11 @@ void PluginMIDICCRecorder::setState(const char* key, const char* value) {
             return;
         }
 
-        if (index < (int) stateCount) {
+        if (index >= 0 && index < (int) stateCount) {
             if (!std::strcmp(value, "false") == 0) {
                 std::vector<uint8_t> state = d_getChunkFromBase64String(value);
 
-                for (uint i=0; i < state.size(); i++) {
+                for (uint i=0; i < state.size() && i < NUM_CONTROLLERS; i++) {
                     stateCC[index][i] = state[i];
                 }
 
@@ -370,6 +371,7 @@ void PluginMIDICCRecorder::activate() {
     sendInProgress = false;
     curChan = 0;
     curCC = 0;
+    next_frame = 0;
 }
 
 /*
@@ -392,7 +394,6 @@ void PluginMIDICCRecorder::run(const float**, float**, uint32_t nframes,
     uint8_t cc, chan, status;
     struct MidiEvent cc_event;
     bool block, start_send = false;
-    static uint32_t next_frame = 0;
 
     const TimePosition& pos(getTimePosition());
     uint8_t trig_pc = (uint8_t) fParams[paramTrigPC];
@@ -468,7 +469,7 @@ void PluginMIDICCRecorder::run(const float**, float**, uint32_t nframes,
                 cc_event.data[1] = curCC & 0x7F;
                 cc_event.data[2] = stateCC[curChan][curCC] & 0x7F;
                 sendOk = writeMidiEvent(cc_event);
-                next_frame += cc_event.frame + (int) (fSampleRate / 1000 * fParams[paramSendInterval]);
+                next_frame += (int) (fSampleRate / 1000 * fParams[paramSendInterval]);
             }
 
             curCC++;
@@ -487,6 +488,9 @@ void PluginMIDICCRecorder::run(const float**, float**, uint32_t nframes,
 
         } while (sendOk);
     }
+
+    // The next one starts from the last event of its own block
+    if (!sendInProgress) next_frame = 0;
 }
 
 // -----------------------------------------------------------------------

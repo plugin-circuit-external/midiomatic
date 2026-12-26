@@ -146,6 +146,7 @@ private:
     uint8_t stateCC[NUM_CHANNELS][NUM_CONTROLLERS];
     uint8_t curChan, curCC, sendChannel;
     bool playing, sendInProgress;
+    uint32_t next_frame;
 
     DISTRHO_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(PluginMIDICCRecorder)
 };

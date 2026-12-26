@@ -1,0 +1,22 @@
+name: WebCLAP
+
+on:
+  push:
+    branches: [wclap]
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Release the bundle if it passes
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  wclap:
+    uses: plugin-circuit-external/circuit-forge/.github/workflows/port.yml@main
+    with:
+      name: midi-cc-map-x4 midi-cc-recorder midi-cc-to-pressure midi-pb-to-cc midi-pressure-to-cc midi-sys-filter
+      submodules: dpf
+      release: ${{ inputs.release == true }}

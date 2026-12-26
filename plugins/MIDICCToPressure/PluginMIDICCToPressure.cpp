@@ -181,9 +181,11 @@ void PluginMIDICCToPressure::run(const float**, float**, uint32_t,
                                  const MidiEvent* events, uint32_t eventCount) {
     uint8_t chan;
     struct MidiEvent cc_event;
-    bool pass = true;
+    bool pass;
 
     for (uint32_t i=0; i<eventCount; ++i) {
+        pass = true;
+
         if ((events[i].data[0] & 0xF0) != MIDI_CONTROL_CHANGE) {
             writeMidiEvent(events[i]);
             continue;
