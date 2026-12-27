@@ -1,4 +1,4 @@
-# One of the six plugins as a WCLAP, CIRCUIT_FORGE_BUNDLE says which. They have no editor, in the original neither. See
+# One of the six plugins as a WCLAP, CIRCUIT_FORGE_BUNDLE says which. The originals have no editor, so they get the kit's. See
 # docs/dpf.md in circuit-forge.
 cmake_minimum_required(VERSION 3.25)
 project(midiomatic VERSION 0.2.1 LANGUAGES C CXX ASM)
@@ -39,6 +39,7 @@ target_compile_definitions(midiomatic PRIVATE
     "DISTRHO_PLUGIN_CLAP_FEATURES=\"note-effect\""
     WCLAP_DPF_NO_SOUND_OFF # a reset would store 32 of them in MIDI CC Recorder
     WCLAP_DPF_VERSION="${PROJECT_VERSION}" WCLAP_DPF_DESCRIPTION="${DESCRIPTION_${CIRCUIT_FORGE_BUNDLE}}")
+circuit_forge_page(midiomatic BUNDLE "${BUNDLE}")
 circuit_forge_dpf_module(midiomatic BUNDLE "${BUNDLE}" INFO "${SRC}")
 add_custom_command(TARGET midiomatic POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy "${ROOT}/LICENSE" "${BUNDLE}/LICENSE" VERBATIM)

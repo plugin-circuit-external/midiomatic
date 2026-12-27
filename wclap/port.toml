@@ -32,4 +32,4 @@ description = "Filters MIDI system messages"
 [upstream]
 repository = "https://github.com/SpotlightKid/midiomatic"
 commit = "574b5492c30fbe2f46193db0b310e7e5f5631f15"
-changes = "Built for WebAssembly with a newer DPF. MIDI CC Recorder keeps its send interval, MIDI CC to Pressure no longer loses other controllers, and MIDI CC Map X4 sends no invalid values."
+changes = "Built for WebAssembly with a newer DPF and an interface, which the original has none of. MIDI CC Recorder keeps its send interval, MIDI CC to Pressure no longer loses other controllers, and MIDI CC Map X4 sends no invalid values."

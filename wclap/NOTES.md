@@ -6,7 +6,8 @@ v0.2.1), one bundle each. It is not an official build. What each does is in the 
 Build: `scripts/build-port.sh ../midiomatic <bundle>` in `circuit-forge`, with one of `midi-cc-map-x4`, `midi-cc-recorder`,
 `midi-cc-to-pressure`, `midi-pb-to-cc`, `midi-pressure-to-cc`, `midi-sys-filter`. Needs the submodule `dpf`.
 
-**They have no editor**, in the original neither: the host shows their parameters.
+The originals have no editor. These have `circuit-forge`'s own (`docs/page.md` there): all parameters, and the notes and controllers that come
+in and go out.
 
 ## What works
 
